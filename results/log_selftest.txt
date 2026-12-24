@@ -1,0 +1,17 @@
+cfw.py | python 3.13.18 | numpy 2.5.3 | command: selftest
+== Self-test =================================================================
+  [PASS] POB 8->7 bit values fit in 7 bits (max = 69)
+  [PASS] POB 7->5 bit codes lie in [0, 21] (max = 21)
+  [PASS] Aux1 in [0, 8], Aux2' in [-8, 7] (Aux1 0..8, Aux2' -6..6)
+  [PASS] double POB compression is reversible for all 256 values 
+  [PASS] no tampering -> exact image, empty masks [baboon] 
+  [PASS] no tampering -> exact image, empty masks [cameraman] 
+  [PASS] no tampering -> exact image, empty masks [darkhair] 
+  [PASS] no tampering -> exact image, empty masks [jetplane] 
+  [PASS] no tampering -> exact image, empty masks [lake] 
+  [PASS] no tampering -> exact image, empty masks [peppers] 
+  [PASS] no tampering -> exact image, empty masks [random 510x509 (padding)] 
+  [PASS] decryption inverts encryption 
+  [PASS] 200 single-bit errors: all located by Hamming syndromes (200/200)
+  [PASS]   ... and corrected wherever the block tag also fails (14 pixels escaped the 4-bit tag)
+  RESULT: ALL TESTS PASSED

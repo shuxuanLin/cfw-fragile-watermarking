@@ -1,0 +1,7 @@
+pattern,gamma,expected,PSNR_Ir1,PSNR_final,verdict
+"(a) w1 + b6, full blocks",0.12348175048828125,lossless,inf,inf,as in paper
+"(b) w1 + b3, full blocks",0.12343215942382812,lossless,inf,inf,as in paper
+(c) b1 full + 4 white parts,0.12358474731445312,lossless,inf,inf,as in paper
+"(d) w1, w5: same position",0.030925750732421875,lossy,27.735888904327997,46.74668032991071,as in paper
+"(e) w1 + w5, full blocks",0.12350845336914062,lossy,21.698093797555792,40.52977093939437,as in paper
+(f) random scatter 6.25%,0.0625,lossy,27.085280387431062,27.085280387431062,as in paper

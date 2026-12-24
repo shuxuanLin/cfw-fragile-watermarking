@@ -1,0 +1,106 @@
+cfw.py | python 3.11.15 | numpy 2.4.6 | command: all
+images: baboon, cameraman, darkhair, jetplane, lake, peppers  (512x512)
+== Self-test =================================================================
+  [PASS] POB 8->7 bit values fit in 7 bits (max = 69)
+  [PASS] POB 7->5 bit codes lie in [0, 21] (max = 21)
+  [PASS] Aux1 in [0, 8], Aux2' in [-8, 7] (Aux1 0..8, Aux2' -6..6)
+  [PASS] double POB compression is reversible for all 256 values 
+  [PASS] no tampering -> exact image, empty masks [baboon] 
+  [PASS] no tampering -> exact image, empty masks [cameraman] 
+  [PASS] no tampering -> exact image, empty masks [darkhair] 
+  [PASS] no tampering -> exact image, empty masks [jetplane] 
+  [PASS] no tampering -> exact image, empty masks [lake] 
+  [PASS] no tampering -> exact image, empty masks [peppers] 
+  [PASS] no tampering -> exact image, empty masks [random 510x509 (padding)] 
+  [PASS] decryption inverts encryption 
+  [PASS] 200 single-bit errors: all located by Hamming syndromes (200/200)
+  [PASS]   ... and corrected wherever the block tag also fails (14 pixels escaped the 4-bit tag)
+  RESULT: ALL TESTS PASSED
+
+== Table 3: entropy (bits) ====================================================
+  image         original  ciphertext  watermarked
+  baboon          7.2925      7.9993       7.7204
+  cameraman       7.0480      7.9994       7.7241
+  darkhair        7.2767      7.9994       7.7239
+  jetplane        6.7135      7.9993       7.7238
+  lake            7.4826      7.9994       7.7182
+  peppers         6.7624      7.9994       7.7236
+  average         7.0960      7.9993       7.7223
+  paper avg       6.9221      7.9969       7.7097
+
+== Table 4: decision statistics, top-left square crop [peppers] ===================
+  (second line of each pair: values printed in the paper for its 'Woman' image)
+   gamma  side    rho1    rho2     PFD1     PFD2  PSNR Ir1  PSNR Ir2  chosen
+      6%   126   15876   15480   0.0008   0.0007       inf     43.86  Flag2+Hamming
+   paper         15876   15217   0.0017   0.0000       inf     43.76
+      7%   136   18496   18133   0.0009   0.0014     45.21     43.24  Flag2+Hamming
+   paper         18496   17839   0.0019   0.0014     44.80     43.06
+      8%   144   20736   20591   0.0010   0.0031     38.02     42.77  Flag2+Hamming
+   paper         20736   20625   0.0010   0.0033     38.49     42.58
+      9%   154   23716   24124   0.0012   0.0070     34.21     42.09  Flag1+PPR
+   paper         23716   23828   0.0023   0.0067     34.54     41.97
+     10%   162   26244   27390   0.0013   0.0115     31.82     41.65  Flag1+PPR
+   paper         26244   27013   0.0025   0.0102     32.26     41.49
+
+== Fig. 10: PSNR (dB) of the final recovered image vs. crop ratio ===============
+  image            5%      6%   6.25%      7%      8%      9%     10%   12.5%     15%     20%     25%     30%     35%
+  baboon          inf     inf     inf   44.96   39.42   38.89   38.40   37.31   36.55   35.16   34.02   33.07   32.18
+  cameraman       inf     inf     inf   44.03   37.83   44.24   43.74   42.81   41.86   40.40   39.10   38.12   37.04
+  darkhair        inf     inf     inf   43.12   37.03   49.77   49.24   48.15   47.37   45.96   44.71   43.67   42.74
+  jetplane        inf     inf     inf   44.05   36.93   42.44   41.99   40.86   40.09   38.71   37.45   36.52   35.65
+  lake            inf     inf     inf   43.74   37.27   39.62   39.18   38.04   37.23   35.89   34.71   33.76   32.91
+  peppers         inf     inf     inf   45.21   38.02   42.09   41.65   40.54   39.77   38.49   37.35   36.45   35.58
+
+== Fig. 11: lossless-recovery condition [peppers] =================================
+  pattern                          gamma  expected  PSNR Ir1   final  verdict
+  (a) w1 + b6, full blocks        12.35%  lossless       inf     inf  as in paper
+  (b) w1 + b3, full blocks        12.34%  lossless       inf     inf  as in paper
+  (c) b1 full + 4 white parts     12.36%  lossless       inf     inf  as in paper
+  (d) w1, w5: same position        3.09%     lossy     27.74   46.75  as in paper
+  (e) w1 + w5, full blocks        12.35%     lossy     21.70   40.53  as in paper
+  (f) random scatter 6.25%         6.25%     lossy     27.09   27.09  as in paper
+
+== Table 5: detection errors under cropping (average over images) ==============
+   gamma      PFR      PFA      PFD   | paper PFR     PFA     PFD
+      5%   0.0000   0.0119   0.0006   |    0.0000  0.0000  0.0000
+     10%   0.0013   0.0000   0.0012   |    0.0025  0.0000  0.0024
+     15%   0.0021   0.0000   0.0018   |    0.0023  0.0000  0.0019
+     20%   0.0030   0.0000   0.0024   |    0.0031  0.0000  0.0025
+     25%   0.0040   0.0000   0.0030   |    0.0042  0.0000  0.0031
+     30%   0.0051   0.0000   0.0036   |    0.0052  0.0000  0.0037
+     40%   0.0080   0.0000   0.0048   |    0.0122  0.0000  0.0043
+     50%   0.0119   0.0000   0.0060   |    0.0123  0.0000  0.0056
+
+== Table 6: detection errors under random noise (average, 5 runs per image) ====
+     rho      PFR      PFA      PFD    PSNR   | paper PFR     PFA     PFD
+     200   0.0000   0.0030   0.0000   53.82   |    0.0000  0.0000  0.0000
+     400   0.0000   0.0039   0.0000   49.74   |    0.0000  0.0000  0.0000
+     600   0.0000   0.0053   0.0000   47.38   |    0.0000  0.0000  0.0000
+     800   0.0000   0.0055   0.0001   45.94   |    0.0000  0.0000  0.0000
+    1000   0.0001   0.0063   0.0001   45.06   |    0.0001  0.0030  0.0001
+    1200   0.0001   0.0063   0.0001   43.81   |    0.0001  0.0042  0.0001
+    1600   0.0002   0.0075   0.0002   42.03   |    0.0001  0.0044  0.0001
+    2000   0.0003   0.0076   0.0003   40.98   |    0.0002  0.0075  0.0003
+
+== Table 7: runtime in seconds (this machine, Python) ==========================
+  image         encrypt    embed   detect+recover (25% crop)
+  baboon          0.020    0.049                       0.094
+  cameraman       0.020    0.048                       0.091
+  darkhair        0.018    0.048                       0.091
+  jetplane        0.018    0.048                       0.093
+  lake            0.019    0.048                       0.093
+  peppers         0.019    0.048                       0.090
+  average         0.019    0.048                       0.092
+  paper avg       0.013    92.22                 41.9 - 50.1   (MATLAB R2020a)
+
+== Extra: consequences of the 4-bit block tag ==================================
+  25% region replaced by random bytes: stage 1 misses 994 of 16384 blocks = 6.07%  (theory 1/16 = 6.25%)
+     PSNR Ir1 = 18.28 dB, final = 27.51 dB
+  Zero-filled crop: its tag reads 0000, which equals the expected tag for 1200 of 20000 random Key2 values = 6.00%  (theory 6.25%)
+     the Key2 used in this run gives expected tag 1111 for an all-zero block -> zero-filled crops are detected by stage 1
+  One whole block cropped (6.25%), which the scheme should recover without loss:
+     Key2 of this run                   rho1 =  16384, rho2 =  15996, final PSNR =   inf dB
+     blind Key2 'watermark-key-2015'    rho1 =      0, rho2 =  15996, final PSNR = 22.62 dB
+
+figures and CSV files written to results/   total time 43.7 s
+self-test: ALL TESTS PASSED

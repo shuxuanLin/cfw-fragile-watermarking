@@ -1,0 +1,11 @@
+quantity,value
+wrong Key1: PSNR,9.642327420919916
+wrong Key2: rejected tags,0.93768310546875
+keystream cancels,1
+"entropy, same Key1",7.846962366314185
+"entropy, key per image",7.999349942094669
+replay: rho1,0
+replay: rho2,0
+moved blocks: rho1,0
+moved blocks: rho2,32370
+moved blocks: final PSNR,19.823904714133864

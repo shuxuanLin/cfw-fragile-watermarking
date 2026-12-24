@@ -1,0 +1,13 @@
+cfw.py | python 3.11.15 | numpy 2.4.6 | command: security
+
+== Security tests =============================================================
+  [S1] wrong keys
+     wrong Key1: PSNR of the decrypted image =  9.64 dB
+     wrong Key2: 93.77% of the block tags are rejected  (theory 15/16 = 93.75%)
+  [S2] the same Key1 used for two images
+     C1 xor C2 equals Permute(I1 xor I2): True
+     entropy of C1 xor C2: same Key1 7.8470 bits, one key per image 7.9993 bits
+  [S3] replay: the stored image is replaced by another one protected with the same Key2
+     'baboon' replaced by 'cameraman': rho1 = 0, rho2 = 0, receiver obtains 'cameraman': True
+  [S4] moving valid blocks: two 128x128 regions of the ciphertext are swapped
+     32568 pixels changed: rho1 = 0, rho2 = 32370, final PSNR = 19.82 dB
