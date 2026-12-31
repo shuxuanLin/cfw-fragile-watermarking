@@ -3,7 +3,9 @@
 Final project for Advanced Cryptography, Feng Chia University
 Author: Shu-Xuan Lin (林書璿), M1507094 (individual assignment)
 
-- **Technical report (PDF):** [docs/Final_Project_Report.pdf](docs/Final_Project_Report.pdf)
+- **Technical report (PDF):** [docs/M1507094_林書璿_Final_Project_Report.pdf
+](docs/M1507094_林書璿_Final_Project_Report.pdf
+)
 - **Presentation video (5 min):** https://youtu.be/JQKcjhvem6c
 
 ## 1. Research objectives
